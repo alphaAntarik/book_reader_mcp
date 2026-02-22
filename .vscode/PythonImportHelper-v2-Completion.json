@@ -1,0 +1,162 @@
+[
+    {
+        "label": "ChatOpenAI",
+        "importPath": "langchain_openai",
+        "description": "langchain_openai",
+        "isExtraImport": true,
+        "detail": "langchain_openai",
+        "documentation": {}
+    },
+    {
+        "label": "ChatGoogleGenerativeAI",
+        "importPath": "langchain_google_genai",
+        "description": "langchain_google_genai",
+        "isExtraImport": true,
+        "detail": "langchain_google_genai",
+        "documentation": {}
+    },
+    {
+        "label": "ChatOllama",
+        "importPath": "langchain_ollama",
+        "description": "langchain_ollama",
+        "isExtraImport": true,
+        "detail": "langchain_ollama",
+        "documentation": {}
+    },
+    {
+        "label": "ToolMessage",
+        "importPath": "langchain_core.messages",
+        "description": "langchain_core.messages",
+        "isExtraImport": true,
+        "detail": "langchain_core.messages",
+        "documentation": {}
+    },
+    {
+        "label": "read_book_pages",
+        "importPath": "server.pdf_tool",
+        "description": "server.pdf_tool",
+        "isExtraImport": true,
+        "detail": "server.pdf_tool",
+        "documentation": {}
+    },
+    {
+        "label": "shutil",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "shutil",
+        "description": "shutil",
+        "detail": "shutil",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "FastAPI",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "UploadFile",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "File",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "MultiModelClient",
+        "importPath": "client.multi_llm",
+        "description": "client.multi_llm",
+        "isExtraImport": true,
+        "detail": "client.multi_llm",
+        "documentation": {}
+    },
+    {
+        "label": "fitz",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "fitz",
+        "description": "fitz",
+        "detail": "fitz",
+        "documentation": {}
+    },
+    {
+        "label": "tool",
+        "importPath": "langchain_core.tools",
+        "description": "langchain_core.tools",
+        "isExtraImport": true,
+        "detail": "langchain_core.tools",
+        "documentation": {}
+    },
+    {
+        "label": "uvicorn",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "uvicorn",
+        "description": "uvicorn",
+        "detail": "uvicorn",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "importPath": "host.api",
+        "description": "host.api",
+        "isExtraImport": true,
+        "detail": "host.api",
+        "documentation": {}
+    },
+    {
+        "label": "MultiModelClient",
+        "kind": 6,
+        "importPath": "client.multi_llm",
+        "description": "client.multi_llm",
+        "peekOfCode": "class MultiModelClient:\n    def __init__(self):\n        # Initialize the 3 Brains\n        # Note: Ensure API keys are in your environment variables\n        self.models = {\n            \"OpenAI (GPT-4o)\": ChatOpenAI(model=\"gpt-4o\", temperature=0),\n            \"Google (Gemini)\": ChatGoogleGenerativeAI(model=\"gemini-1.5-flash\", temperature=0),\n            \"Meta (Llama 3.1)\": ChatOllama(model=\"llama3.1\", temperature=0)\n        }\n    def _run_agent_loop(self, model_name, model_instance, file_path):",
+        "detail": "client.multi_llm",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "host.api",
+        "description": "host.api",
+        "peekOfCode": "app = FastAPI(title=\"MCP Book Arena\")\n# Initialize the Client once\nclient = MultiModelClient()\n@app.post(\"/analyze_book\")\nasync def analyze_book_endpoint(file: UploadFile = File(...)):\n    # 1. Save the uploaded file temporarily so the tool can read it\n    temp_filename = f\"temp_{file.filename}\"\n    with open(temp_filename, \"wb\") as buffer:\n        shutil.copyfileobj(file.file, buffer)\n    try:",
+        "detail": "host.api",
+        "documentation": {}
+    },
+    {
+        "label": "client",
+        "kind": 5,
+        "importPath": "host.api",
+        "description": "host.api",
+        "peekOfCode": "client = MultiModelClient()\n@app.post(\"/analyze_book\")\nasync def analyze_book_endpoint(file: UploadFile = File(...)):\n    # 1. Save the uploaded file temporarily so the tool can read it\n    temp_filename = f\"temp_{file.filename}\"\n    with open(temp_filename, \"wb\") as buffer:\n        shutil.copyfileobj(file.file, buffer)\n    try:\n        print(f\"--- New Job: {file.filename} ---\")\n        # 2. Delegate to the Client",
+        "detail": "host.api",
+        "documentation": {}
+    },
+    {
+        "label": "read_book_pages",
+        "kind": 2,
+        "importPath": "server.pdf_tool",
+        "description": "server.pdf_tool",
+        "peekOfCode": "def read_book_pages(file_path: str, num_pages: int = 5) -> str:\n    \"\"\"\n    \"\"\"\n    try:\n        doc = fitz.open(file_path)\n        text = \"\"\n        # Safety check: don't crash if book is short\n        limit = min(num_pages, len(doc))\n        for i in range(limit):\n            text += f\"\\n--- Page {i+1} ---\\n\"",
+        "detail": "server.pdf_tool",
+        "documentation": {}
+    }
+]

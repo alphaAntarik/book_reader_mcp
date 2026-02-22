@@ -1,0 +1,13 @@
+fastapi 
+uvicorn 
+pymupdf 
+langchain-openai 
+langchain-google-genai 
+langchain-ollama 
+python-dotenv
+
+
+#uv init .
+#uv venv my_env  -> if we dont pass name it will be created as .venv and the project name will be the name
+#source .venv/bin/activate
+#uv add -r requirements.txt
